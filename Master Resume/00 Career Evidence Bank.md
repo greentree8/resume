@@ -52,6 +52,7 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - Wrote shell script utilities with AI help and shared them with the team, including resetting the local dev environment, cleaning up build artifacts, and building and resetting Docker images (source: personal recollection, 2026-10-28).
 - Used AI to load and analyze AWS logs to troubleshoot production issues (source: personal recollection, 2026-10-28).
 - Used AI heavily to analyze existing front-end and back-end code patterns and extracted rules to use going forward for new development and end-to-end tests (source: personal recollection, 2026-10-28).
+- Built time- and project-tracking reporting in Google Sheets with Google Apps Script: connected to Google Calendar and Gmail, pulled specific events and emails, and generated complex reporting spreadsheets. Refreshed automatically on a schedule (time-driven) and on demand. Supported both a full rebuild and an incremental refresh that added new data without overwriting existing data (source: David, 2026-11-30). Who used the reports, how often it ran, and time saved are not recorded; do not quantify.
 
 ## OCG Companies
 
@@ -106,6 +107,10 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - Pole-inspection billing was an automated process, custom per program and contract. Several contracts with differing pricing structures had to be maintained, and billing applied the pricing of whichever contract was in force for the particular circuit of poles (source: David's correction, 2026-11-11). Billing rules configured per customer were MegaMax, not pole inspections; do not describe pole billing as per-customer rules.
 
 - Team composition confirmed: four offshore developers, two onshore developers (one short-term local developer), and one intern; one team member handled QA and also developed. A half-time business analyst on loan ran Jira reporting and story refinement with a dotted-line report (source: personal recollection, 2026-10-28).
+- Offshore developers were in India (source: David, 2026-12-01). Ran the team across U.S. and India time zones.
+- Used Jira extensively at OCG and Fintive for project tracking and reporting, and automated much of it with AI and the Jira API (source: David, 2026-12-01). Details below.
+- Jira at OCG (source: David, 2026-12-01): set up Jira from scratch; experimented with Kanban and Scrum boards and worked with the team to organize work in the way that fit its style; trained new users on working in Jira and creating reports; used Jira for time tracking of offshore developers.
+- Jira automation at Fintive (source: David, 2026-12-01; employer confirmed): scripts using the Jira API with Claude. (1) Listed all stories assigned to a user, grouped by status, so developers could see their work from the shell or Claude terminal without leaving it. (2) Pulled story details into Claude to analyze requirements, check completeness, and raise questions about possible gaps, like an architectural review before taking on a story. (3) Created Jira stories directly from Claude for quick tasks that needed tracking: created the story, assigned it to the user, created the branch, and marked it in progress if needed. Took much of the manual busywork out of Jira.
 - Held one-on-ones with each developer and onboarded developers onto team systems; HR handled formal onboarding paperwork (source: personal recollection, 2026-10-28).
 - Replaced annual reviews with monthly performance conversations that fed into year-end raises (source: personal recollection, 2026-10-28).
 - Main contact point for every user group, gathering and coordinating requests and managing stakeholder expectations about what could and could not be delivered (source: personal recollection, 2026-10-28).
@@ -114,6 +119,8 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - Used an automated AI code-review tool on every check-in (tool name unconfirmed; possibly Qodo), later moving AI code review to GitHub Copilot and Claude (source: personal recollection, 2026-10-28).
 - Built client-facing job progress, job status, and photo report pages (three pages) largely with GitHub Copilot, enforcing strict per-client data isolation in a multi-client system. Real clients beta tested in production about one week after requirements were settled; refinements finished in about three weeks (source: personal recollection, 2026-10-28).
 - Secured access to AWS and back-end systems personally: user- and role-level permissions, IP filtering, and SSH public-key authentication. The per-client isolation meant clients could not see other clients' data (source: personal recollection, 2026-10-29).
+- Produced application architecture diagrams and estimates for new work at OCG (source: David, confirmed 2026-11-30).
+- Evaluated several off-the-shelf farm management software vendors for OCG, comparing integration costs, ongoing license costs, and initial setup costs (source: David, 2026-11-30).
 - Migrated MegaMax front end off PHP-rendered pages toward React (and Vue.js): no new PHP front-end code, PHP front-end pages rewritten in React when touched, PHP retained for back-end services. The cutoff was David's decision (source: personal recollection, 2026-10-28).
 - In MegaMax (not the pole-inspection platform), each client had configured billing rules, job types, and measurements; automated bill delivery in the specific format required by a Detroit electric utility (source: personal recollection, 2026-10-28).
 - Code review became a bottleneck: David was spending review time on issues (style, naming) that should not have reached him, when his focus needed to be logic and business goals. He implemented an AI code review with specific instructions that developers ran before handing off for his review; by his estimate it caught about 90% of those issues, freeing his reviews for product quality and making the team more self-reliant and efficient (source: personal recollection, 2026-10-28). AI review began around late September/October 2024 (confirmed 2026-10-28). The AI review prompt was introduced shortly after the team started using AI; earlier recollection of AI adoption "around 2023" may be early (source: personal recollection, 2026-10-28).
@@ -122,6 +129,11 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - Offshore developers were all contractors selected from the staffing vendor. Handled the initial contract negotiation and the ongoing relationship as attrition occurred or different skill sets were required, including working through scheduling and workload logistics during a developer's maternity leave (source: personal recollection, 2026-10-28).
 - Throughput per sprint increased after the AI review, but this is not measurable from available data; do not claim (source: personal recollection, 2026-10-28).
 - Pioneered AI use in OCG software development; the team used it heavily to augment development. Also encouraged business users to use AI in their spreadsheets and other daily workflows, such as assembling photos to send to clients and massaging spreadsheets for import into OCG systems (source: personal recollection, 2026-10-28).
+- Spreadsheet and data-cleanup work, hands-on (source: David, 2026-11-30): evaluated and cleaned client-provided pole data spreadsheets before import, extensively, both manually and with automated scripts (bad GPS coordinates, duplicates, missing fields, and format problems; confirmed 2026-11-30); built spreadsheets for analysis and tracking; built or tested Excel exports and checked the numbers. Which tracking sheets (estimates, vendor costs, throughput, billing checks) is not recorded; describe them generally.
+- File organization (source: David, 2026-11-30): designed the folder and naming structure for pole-inspection photos (volumes reached about 35 GB per circuit over two weeks); organized shared project documents and drives for the team. The exact folder hierarchy is not recorded; do not spell out its levels.
+- Volunteered to go out to the field to better understand how users worked (source: David, 2026-11-30). Fits "willingness to volunteer for assignments" and requirements-gathering stories.
+- Confirmed by David, 2026-11-30: held formal requirements-gathering meetings with clients, internal users, and field workers; wrote detailed data specifications for pole-inspection data and the Miss Dig integrations; tested and validated data after upload to ArcGIS Online; consulted users about upcoming system changes before releases; Miss Dig work operated within Michigan's dig-notice law (legal start dates, ticket expiration).
+- Used empathy with office (back-office) workers to understand their work and build better solutions for them (source: David, 2026-11-30). No specific example recorded yet; ask for one before using it in an interview story.
 - Collaborated with user groups and stakeholders to establish clear direction for the product, deciding how features fit into the timeline and feature set, and prioritized the work (source: personal recollection, 2026-10-28).
 - Screened each offshore contractor candidate from the staffing vendor and built the team to work well with OCG and with each other, with attention to team culture (source: personal recollection, 2026-10-28).
 - Jarvis service design: rather than duplicating services for the mobile app, kept one service for each function, reused by both the back-office applications and Jarvis. This avoided maintenance headaches and kept results accurate and consistent between the apps (source: personal recollection, 2026-11-05).
@@ -142,12 +154,16 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - AI code review timing: with offshore developers in a different time zone, each round of review feedback required someone to be up at odd hours or cost a day's delay. Automated AI review on PRs gave authors near-real-time feedback they could learn from and fix right away, leaving human review to focus on critical business logic and requirements alignment (source: personal recollection, 2026-11-04).
 - When a developer's unexpected absence left a feature incomplete, worked with the team to determine the progress made, split the remaining work across front-end and back-end specialists, gave extra guidance and hands-on help, and took on some of the feature work personally. Outcome not yet confirmed; don't claim a result (source: personal recollection, 2026-11-04).
 - Outcome of the absence above, or a closely related instance (source: David, practice interview, 2026-11-23): a developer on a core piece of a release was out about two weeks for a family emergency. She handed off what she could to another developer; David shuffled the team's work and told stakeholders early that the release would be about a week late. A schedule buffer absorbed most of the delay, with little impact on the outcome. Do not include personal or health details.
-- Disagreement handled through coaching (source: David, practice interview, 2026-11-23): an offshore developer on a new React feature wrote good features but hard-coded details inside each component. David credited the work, explained the product vision of reusable, testable components where one change or fix spreads across the app, and they agreed to rewrite a couple of the components as reusable. Result: a more consistent product and a developer with a clearer view of the product roadmap.
+- Disagreement handled through coaching (source: David, practice interview, 2026-11-23): an offshore developer on a new React feature wrote good features but hard-coded details inside each component. David credited the work, explained the product vision of reusable, testable components where one change or fix spreads across the app, and they agreed to rewrite a couple of the components as reusable. Result: a more consistent product and a developer with a clearer view of the product roadmap. David knew the developer as a strong, meticulous designer who needed help seeing the product vision; approach was to assume positive intent and play to his strengths (source: David, 2026-11-24).
+- Developing an intern on the pole-inspection platform (source: David, 2026-11-24): the intern, a math major strong in algorithms, worked out the math for pole dimensions and remaining strength after damage, and the team verified it against external engineering tools. It boosted his confidence and standing with the team. He tended to go down rabbit holes, so David added short, frequent check-ins (stopping by, quick Teams notes) on top of regular status meetings. How this math related to the Dcalc integration is not confirmed; do not claim the team computed pole strength in place of Dcalc.
+- Delegating App Store releases for Jarvis (source: David, 2026-11-24): David had little App Store publishing experience; a team member was an expert. He gave her full ownership of App Store deployment and worked with her to automate it, finding a build service that pulled code from git, built the app, and pushed it to the App Store. Builds often failed on Apple's requirements, and she handled troubleshooting. She grew and became more valuable to the team. Build service name not recorded.
+- Leadership approach (source: David, 2026-11-24): know each team member's strengths and weaknesses, lean on strengths, mitigate weaknesses, and give opportunities to develop the weak areas; regular check-ins are how he learns them.
 
 ## Pearson VUE
 
 ### Scope
 - Education note: BYU-Idaho Computer Science coursework; degree not completed (source: personal recollection, 2026-10-16).
+- Civil Engineering was also an area of study (source: David, 2026-11-30). Which school and when is not recorded; confirm before adding it to a resume.
 - Software Developer, Senior Java Developer, and Engineering Lead, December 2009 through July 2021, immediately followed by the OCG role beginning in August 2021.
 - Enterprise candidate-registration and client-facing systems supported by distributed Java services and modernized web application platforms.
 - Worked closely with quality assurance engineers to structure and write tests, with a longstanding interest in QA and testability.
@@ -166,6 +182,9 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 - Resolved complex multi-tier issues involving domain-object serialization, cross-tier proxy communication, RESTEasy error handling, and application-infrastructure behavior. David doesn't recall "cross-tier proxy communication"; don't use it unless he can explain it (2026-10-28).
 - Tuned New Relic alerting and performance metrics, used New Relic and Splunk to troubleshoot reported user issues and resolve account problems, and added application signals for user-conversion and progress tracking to improve the overall user experience.
 - Worked with architects to standardize REST practices, HTTP error-code usage, REST verbs, JPA patterns, and persistence-layer conventions.
+- Pearson VUE scope (David, confirmed 2026-11-30): supported several applications and services (count unknown); high-volume candidate registration (no number known); government and healthcare licensing exams; applications handled candidate PII and health-related data; led production incident response across teams; maintained and modernized legacy Java applications; used an API gateway on Azure; completed OWASP security training (received, not given). Maven not recalled; Gradle is the confirmed build tool.
+- Security practices, employer not specified (David, 2026-11-30): managed secrets and credentials, set up TLS/HTTPS certificates, encrypted sensitive data. Used AWS CloudWatch at OCG.
+- Web application security: followed OWASP and WCAG guidelines at Pearson VUE. Prevented SQL injection (parameterized queries, ORM binding), escaped output against XSS, worked on authentication, session handling and CSRF protection, and fixed findings from security scans or penetration tests (source: David, 2026-11-30). Each item confirmed individually as Pearson VUE work, including both security scan and penetration-test fixes (David, 2026-11-30).
 - Introduced and trained teammates on Mockito and PowerMockito testing and mocking practices.
 - When the team moved to AngularJS and no one knew it well, had a large role in getting a weekly class off the ground, a collaborative team initiative working through tutorials with all the developers, and ran many of the lessons, before holding a team lead title. David doesn't recall who started it; don't claim he initiated or led it (correction, 2026-11-23). Others taught lessons and shared results from challenges. The team became much stronger in AngularJS and built camaraderie (source: personal recollection, 2026-11-05).
 - Used Spring Boot for API services. Not full microservices (no service discovery), but followed microservice principles, with each service tightly scoped to a single action or domain (source: personal recollection, 2026-10-23).
@@ -179,6 +198,10 @@ This is the source of truth for resume facts. Add evidence here before tailoring
 
 ## Previous Employers
 
+### HSBC (dates and title not yet recorded)
+
+- Worked on XML-to-PDF generation (source: David, 2026-12-01). Role, dates, tools and what the documents were are not yet recorded; confirm before using.
+
 Add one section per employer. Capture:
 - Business context and product scope
 - Role and level of ownership
@@ -188,6 +211,32 @@ Add one section per employer. Capture:
 - Metrics and measurable outcomes
 - Leadership, collaboration, and stakeholder examples
 - Evidence source: resume, performance review, project record, or personal recollection
+
+## Side Projects
+
+### WorkMan: field operations for traffic control companies (2026, in progress)
+
+Verified from the repository on 2026-12-01 unless marked otherwise.
+
+- Purpose: the office builds a job from a standard lane-closure kit; the crew's phone gives a truck load list in loading order, a setup sequence, a take-down list that will not close while a sign is still on the road, and a record of who released the closure and when. A placement guide counts down the distance to each sign and calls it out, so the crew can set up while driving with traffic (built and tested, not yet committed).
+- Built on David's construction-industry background at OCG (source: David, 2026-12-01).
+- Stack: TypeScript monorepo; NestJS API; React web app that installs on a phone and works without signal (on-device store and outbox); PostgreSQL with SQL migrations; one Docker image.
+- Architecture: multi-tenant SaaS. Every company-owned row carries a tenant ID enforced by PostgreSQL Row-Level Security; the API connects as a role that cannot bypass the policies; each request sets the company inside a transaction; a test fails if a new table is missing the policy. Company comes from the host name, with per-company branding.
+- Shared job rules: one TypeScript module decides which step a job is on, what blocks the next step, and what each crew action does. The phone runs it for instant feedback and the server runs the same code as the authority.
+- Roles (admin, office, crew), module entitlements, equipment, trucks and people catalogs, printable load sheets.
+- Quality: unit tests for the job rules and tenant isolation; an end-to-end check drives the full crew flow in a real browser; a ten-minute customer demo script.
+- Status: Phase 1 complete 2026-11-17. Not deployed; GPS tested only with emulated positions, not yet on a road. About 5,600 lines.
+- Built with AI coding agents (AGENTS.md and a living plan document). David's exact split of design versus agent-written code is not recorded; describe it as designed and directed by David, built with AI coding agents, unless he confirms more.
+
+### Clean Cuts for VLC (2026, public on GitHub)
+
+Verified from the repository on 2026-12-01.
+
+- A free VLC add-on that skips marked scenes, mutes swear words as they are spoken by reading the subtitle file, masks them in subtitles, and lets viewers mark scenes while watching. Filters can be exported and shared through a community library, and they line up automatically even when another copy of the video has slightly different timing.
+- Written in Lua as three parts: a VLC extension window, a background interface script that checks the playback position 20 times a second, and a shared module (filter files, subtitle parsing, word matching, auto-alignment, file hashing, online search). Reads selected embedded MKV subtitles.
+- Installers for Mac, Linux and Windows (shell and PowerShell) that back up VLC settings and support uninstall.
+- Tests: Lua unit tests, extension tests, and headless playback checks with generated media (Python). About 2,650 lines.
+- Public repository: github.com/greentree8/vlc-clean-cuts. First commit 2026-11-22.
 
 ## Evidence Rules
 
